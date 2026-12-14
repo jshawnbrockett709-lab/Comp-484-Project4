@@ -99,7 +99,7 @@ function onGuess(event) {
   $("#log li").last()
     .addClass(isRight ? "right" : "wrong")
     .append($("<span class='result'>").text(
-      isRight ? "✓ Your answer is correct!" : "✗ Sorry, wrong location."));
+      isRight ? "✓ Nice locating! Try another one!" : "✗ You missed that one! Try another!"));
 
   current++;
   if (current < LOCATIONS.length) askQuestion();
