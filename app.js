@@ -28,6 +28,27 @@ const MAP_STYLE = [
   { featureType: "water", stylers: [{ color: "#2c2d31" }] }
 ];
 
+// Sound effects, stored in the sounds folder
+const SUCCESS_SOUNDS = [
+  "anime-wow-sound-effect.mp3",
+  "hooray-tiktok-sound.mp3",
+  "i-cant-stop-winning.mp3",
+  "sfx-parry.mp3",
+  "yeah_baby.mp3"
+].map(file => new Audio(`sounds/${file}`));
+
+const FAIL_SOUNDS = [
+  "aw-dangit.mp3",
+  "fahhh_KcgAXfs.mp3",
+  "oh-brother-this-guy-stinks.mp3",
+  "scp-containment-breach-femur-breaker-sounds-mp3cut_4z10EPgL.mp3",
+  "spongebob-fail.mp3"
+].map(file => new Audio(`sounds/${file}`));
+
+let successQueue = []; // success sounds not yet played this game
+let failQueue = [];    // fail sounds not yet played this game
+let playing;           // the sound currently playing
+
 let map, timerId, startTime;
 let current = 0;      // index of the question being asked
 let correct = 0;      // number answered correctly
@@ -63,6 +84,9 @@ function gm_authFailure() {
 function startGame() {
   current = 0;
   correct = 0;
+  stopSound();
+  successQueue = shuffle(SUCCESS_SOUNDS);
+  failQueue = shuffle(FAIL_SOUNDS);
   rectangles.forEach(box => box.setMap(null));
   rectangles = [];
   $("#log").empty();
@@ -94,6 +118,7 @@ function onGuess(event) {
   ).contains(event.latLng);
 
   if (isRight) correct++;
+  playSound(isRight ? successQueue : failQueue);
   drawBox(spot.bounds, isRight ? "#35d07f" : "#ff2d37");
 
   $("#log li").last()
@@ -104,6 +129,29 @@ function onGuess(event) {
   current++;
   if (current < LOCATIONS.length) askQuestion();
   else endGame();
+}
+
+// Return a shuffled copy of a list (Fisher-Yates shuffle)
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Take the next sound off the queue, so it cannot repeat this game
+function playSound(queue) {
+  stopSound(); // avoid two clips talking over each other
+  playing = queue.pop();
+  if (!playing) return;
+  playing.currentTime = 0;
+  playing.play().catch(err => console.log("Sound did not play:", err.message));
+}
+
+function stopSound() {
+  if (playing) playing.pause();
 }
 
 // Show the correct area, with a short pulse animation
