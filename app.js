@@ -18,14 +18,14 @@ const LOCATIONS = [
 // The area that must always be visible
 const CAMPUS = { north: 34.2425, south: 34.2345, east: -118.5235, west: -118.5375 };
 
-// Black and red map. All labels are hidden so answers are not given away.
+// Muted grey and dusty red map. All labels are hidden so answers are not given away.
 const MAP_STYLE = [
   { elementType: "labels", stylers: [{ visibility: "off" }] },
-  { featureType: "landscape", stylers: [{ color: "#17171b" }] },
-  { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#2a2a31" }] },
-  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#222228" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#6e1a22" }] },
-  { featureType: "water", stylers: [{ color: "#000000" }] }
+  { featureType: "landscape", stylers: [{ color: "#3b3b40" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#57565c" }] },
+  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#48474c" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#86595e" }] },
+  { featureType: "water", stylers: [{ color: "#2c2d31" }] }
 ];
 
 let map, timerId, startTime;
