@@ -1,0 +1,80 @@
+/* Theme colors */
+:root {
+  --black: #0c0c0e;
+  --card: #1a1a1f;
+  --brand: #d22030;
+  --white: #f5f5f5;
+  --gray: #a5a5ad;
+  --right: #35d07f;
+  --wrong: #ff5a5f;
+}
+* { box-sizing: border-box; }
+
+/* Side by side: fixed panel, map takes the rest */
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  background: var(--black);
+  color: var(--white);
+  font-family: Barlow, Arial, sans-serif;
+}
+.panel {
+  padding: 24px;
+  overflow-y: auto;
+  border-right: 4px solid var(--brand);
+}
+#map { min-height: 0; }
+
+h1 {
+  margin: 0;
+  font: 700 2.4rem/1 "Barlow Condensed", Impact, sans-serif;
+}
+.help { color: var(--gray); }
+.stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-block: 1px solid #33333a;
+}
+
+/* Question and answer messages */
+#log { list-style: none; padding: 0; }
+#log li {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+  border-left: 6px solid var(--brand); /* current question */
+}
+#log li.right { border-color: var(--right); }
+#log li.wrong { border-color: var(--wrong); animation: shake .35s; }
+.result { display: block; font-weight: 600; }
+.right .result { color: var(--right); }
+.wrong .result { color: var(--wrong); }
+
+/* Final score */
+#score { font: 700 2.2rem/1.1 "Barlow Condensed", Impact, sans-serif; }
+button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font: 600 1rem Barlow, Arial, sans-serif;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #log li.wrong { animation: none; }
+}
+/* Narrow screens: stack the panel above the map */
+@media (max-width: 700px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 45vh 55vh; }
+  .panel { border-right: 0; border-bottom: 4px solid var(--brand); }
+}
