@@ -23,7 +23,8 @@ const MAP_STYLE = [
   { elementType: "labels", stylers: [{ visibility: "off" }] },
   { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f2efe9" }] },
   { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#d9d4cc" }] },
-  { featureType: "landscape.man_made", elementType: "geometry.stroke", stylers: [{ color: "#b8b2a7" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.stroke",
+    stylers: [{ color: "#4a4540" }, { weight: 1.5 }, { visibility: "on" }] },
   { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e3dfd6" }] },
   { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#b5dba0" }] },
   { featureType: "poi.school", elementType: "geometry", stylers: [{ color: "#e3dfd6" }] },
@@ -31,7 +32,6 @@ const MAP_STYLE = [
   { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#c9c5bc" }] },
   { featureType: "water", stylers: [{ color: "#9ccbe8" }] }
 ];
-
 // Sound effects, stored in the sounds folder
 const SUCCESS_SOUNDS = [
   "anime-wow-sound-effect.mp3",
