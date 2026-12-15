@@ -18,14 +18,18 @@ const LOCATIONS = [
 // The area that must always be visible
 const CAMPUS = { north: 34.2425, south: 34.2345, east: -118.5235, west: -118.5375 };
 
-// Muted grey and dusty red map. All labels are hidden so answers are not given away.
+// Light map with clear colors. All labels are hidden so answers are not given away.
 const MAP_STYLE = [
   { elementType: "labels", stylers: [{ visibility: "off" }] },
-  { featureType: "landscape", stylers: [{ color: "#3b3b40" }] },
-  { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#57565c" }] },
-  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#48474c" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#86595e" }] },
-  { featureType: "water", stylers: [{ color: "#2c2d31" }] }
+  { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#f2efe9" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.fill", stylers: [{ color: "#d9d4cc" }] },
+  { featureType: "landscape.man_made", elementType: "geometry.stroke", stylers: [{ color: "#b8b2a7" }] },
+  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e3dfd6" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#b5dba0" }] },
+  { featureType: "poi.school", elementType: "geometry", stylers: [{ color: "#e3dfd6" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#ffffff" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#c9c5bc" }] },
+  { featureType: "water", stylers: [{ color: "#9ccbe8" }] }
 ];
 
 // Sound effects, stored in the sounds folder
